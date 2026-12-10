@@ -1,0 +1,10 @@
+#!/bin/sh
+# Starts the Wirepane MCP server for Claude Code on macOS and Linux: it runs the
+# agent command the Wirepane app writes (~/.wirepane/bin/wirepane), which links
+# to the app and can open it. Windows runs wirepane-mcp.cmd next to this file.
+cmd="${WIREPANE_HOME:-$HOME/.wirepane}/bin/wirepane"
+if [ ! -x "$cmd" ]; then
+  echo "Wirepane isn't set up on this computer: $cmd is missing. Open the Wirepane app once so it writes its agent command, then reconnect wirepane in /mcp." >&2
+  exit 1
+fi
+exec "$cmd" "$@"
