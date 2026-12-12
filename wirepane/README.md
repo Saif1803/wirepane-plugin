@@ -27,6 +27,20 @@ Claude also loads `wirepane:best-practices` on its own whenever it works on the 
 
 **A setup check.** When a session starts, the plugin checks that the Wirepane app is set up and tells Claude where to send you if it isn't. It adds nothing to the session when everything is fine.
 
+## What it runs and sends
+
+Everything the plugin does, so you know before you install it:
+
+- **MCP server.** Claude Code runs `scripts/wirepane-mcp` (`wirepane-mcp.cmd` on Windows) from this plugin. It only starts the agent command the Wirepane app installed, `~/.wirepane/bin/wirepane mcp` (`%USERPROFILE%\.wirepane\bin\wirepane.cmd` on Windows, or under `WIREPANE_HOME` if you set it). The plugin ships no other code and downloads nothing.
+- **Network.** That command talks only to the Wirepane app on your own computer, at `127.0.0.1:39473`. The plugin sends nothing to any other server.
+- **Opening the app.** If Wirepane is closed, the first Wirepane tool call opens it. Starting a session or listing tools never does.
+- **Setup check.** When a session starts, a hook checks whether that agent command file exists. It runs `hooks/check-setup.sh`, or `hooks/check-setup.ps1` through `powershell -ExecutionPolicy Bypass` when there's no sh. The bypass applies only to that one PowerShell process and changes no system setting. The check reads nothing else, writes nothing, and makes no network calls. It prints a short note for Claude only when the command is missing.
+- **Skills.** While a Wirepane skill runs, it pre-approves Wirepane's own MCP tools so designing doesn't stop at a prompt for every call. Most skills also pre-approve Read, Glob and Grep to read your project's code, `/wirepane:team` the Agent tool to start designer subagents, and `/wirepane:setup` Bash and PowerShell to run read-only checks: whether the agent command exists, `wirepane status`, and `claude mcp list`. If it finds a duplicate Wirepane server, it tells you how to remove it instead of removing it. No skill changes your permission settings.
+- **What Claude sees.** Tool results, such as canvas screenshots, layer trees and your selection, go into your Claude conversation like any other tool output.
+- **Consent.** Wirepane refuses a session's tool calls until you click **Connect** in the app, and you can disconnect at any time.
+
+The Wirepane app's own data handling, including syncing designs across your computers, is covered by its [privacy policy](https://wirepane.design/privacy).
+
 ## Requirements
 
 - The Wirepane desktop app, from the [latest release](https://github.com/Saif1803/wirepane-releases/releases/latest). Open it once so it can set up its agent command (`~/.wirepane/bin/wirepane`, or `%USERPROFILE%\.wirepane\bin\wirepane.cmd` on Windows).
