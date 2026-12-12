@@ -79,5 +79,5 @@ claude plugin install wirepane@wirepane
 ### 4. Distribution
 
 - [ ] **Install from the app.** Change the app's "Add to Claude Code" button to install the plugin (`claude plugin marketplace add …` + `claude plugin install wirepane@wirepane`). This is a change in the main wirepane repo.
-- [ ] **Anthropic's plugin directory.** Needs a paid claude.ai plan (submit at claude.ai/directory/manage) and a license (done). `documentationUrl` and `supportUrl` are set; `privacyPolicyUrl` is still missing, best added once the Wirepane website exists.
+- [ ] **Anthropic's plugin directory.** Needs a paid claude.ai plan (submit at claude.ai/directory/manage) and a license (done). `documentationUrl`, `supportUrl` and `privacyPolicyUrl` (https://wirepane.design/privacy, since 0.4.2) are set. Ready to submit.
 - [x] **Mac support (plugin side).** Done in 0.4.0: one launcher per platform inside the plugin. What's left is on the app side: a macOS build or CLI that writes `~/.wirepane/bin/wirepane`.
