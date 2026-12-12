@@ -24,7 +24,7 @@ Claude ──stdio MCP──▶ wirepane mcp ──▶ bridge in the Wirepane ap
 ### 1. This plugin (recommended for Claude Code)
 
 ```
-claude plugin marketplace add Saif1803/wirepane-plugin
+claude plugin marketplace add wirepane/wirepane-plugin
 claude plugin install wirepane@wirepane
 ```
 

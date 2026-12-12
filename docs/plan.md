@@ -1,6 +1,6 @@
 # Wirepane Claude Code plugin: plan
 
-Status as of 2026-12-12: v0.4.0 is pushed to the public repo `Saif1803/wirepane-plugin`, and v0.4.1 points every link at it (`claude plugin validate --strict` passes for the plugin and the marketplace, and the directory checks find nothing). The plugin targets Windows, macOS and Linux. The Wirepane app is out for Windows only so far; the macOS and Linux apps are coming, and the plugin's POSIX sh launcher and setup check will work with them unchanged (not yet run on a real Mac). Not yet submitted to Anthropic's plugin directory.
+Status as of 2026-12-12: v0.4.0 is pushed to the public repo `wirepane/wirepane-plugin`, and v0.4.4 points every link at it (moved from Saif1803 to the wirepane GitHub org before submitting; `wirepane-releases` stays under Saif1803 for now) (`claude plugin validate --strict` passes for the plugin and the marketplace, and the directory checks find nothing). The plugin targets Windows, macOS and Linux. The Wirepane app is out for Windows only so far; the macOS and Linux apps are coming, and the plugin's POSIX sh launcher and setup check will work with them unchanged (not yet run on a real Mac). Not yet submitted to Anthropic's plugin directory.
 
 ## What's here
 
@@ -47,7 +47,7 @@ Install id: `wirepane@wirepane`.
 
 ### 1. Publish (the plugin's own repo)
 
-- [x] Create the public repo `Saif1803/wirepane-plugin` and push this folder. Keep `wirepane-releases` for installers only.
+- [x] Create the public repo `wirepane/wirepane-plugin` and push this folder. Keep `wirepane-releases` for installers only.
 - [x] Update `homepage`, `repository` and the README's install commands to the new repo (0.4.1). Added `documentationUrl`, `supportUrl` (GitHub issues) and a root README.
 - [x] License: Apache-2.0 (chosen 2026-12-10), in `LICENSE` and plugin.json.
 - [ ] Before each release, run `claude plugin validate --strict` (a GitHub Action can do this). Bump `version` on every release, or users see "already at the latest version".
@@ -55,7 +55,7 @@ Install id: `wirepane@wirepane`.
 Users would then install it with:
 
 ```
-claude plugin marketplace add Saif1803/wirepane-plugin
+claude plugin marketplace add wirepane/wirepane-plugin
 claude plugin install wirepane@wirepane
 ```
 

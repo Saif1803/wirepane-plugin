@@ -51,7 +51,7 @@ The plugin runs on Windows, macOS and Linux. The Wirepane app is out for Windows
 ## Install
 
 ```
-claude plugin marketplace add Saif1803/wirepane-plugin
+claude plugin marketplace add wirepane/wirepane-plugin
 claude plugin install wirepane@wirepane
 ```
 
