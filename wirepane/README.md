@@ -29,13 +29,15 @@ Claude also loads `wirepane:best-practices` on its own whenever it works on the 
 
 ## Requirements
 
-- The Wirepane desktop app, from the [latest release](https://github.com/Saif1803/wirepane-releases/releases/latest). Open it once so it can set up its agent command (`~/.wirepane/bin/wirepane`, or `wirepane.cmd` on Windows). The installer is for Windows for now.
-- Claude Code 2.1.328 or later. The plugin runs on Windows, macOS and Linux: it starts whichever agent command Wirepane wrote on that computer.
+- The Wirepane desktop app, from the [latest release](https://github.com/Saif1803/wirepane-releases/releases/latest). Open it once so it can set up its agent command (`~/.wirepane/bin/wirepane`, or `%USERPROFILE%\.wirepane\bin\wirepane.cmd` on Windows).
+- Claude Code 2.1.328 or later.
+
+The plugin runs on Windows, macOS and Linux. The Wirepane app is out for Windows now; the macOS and Linux apps are coming, and the plugin will work with them as soon as they're installed, with no update needed.
 
 ## Install
 
 ```
-claude plugin marketplace add Saif1803/wirepane-releases
+claude plugin marketplace add Saif1803/wirepane-plugin
 claude plugin install wirepane@wirepane
 ```
 

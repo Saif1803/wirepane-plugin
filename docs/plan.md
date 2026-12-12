@@ -1,6 +1,6 @@
 # Wirepane Claude Code plugin: plan
 
-Status as of 2026-12-10: v0.4.0 is built and validated locally (`claude plugin validate --strict` passes for the plugin and the marketplace, and the directory checks find nothing). It runs on Windows, macOS and Linux (tested on Windows; the macOS/Linux scripts are POSIX sh, not yet run on a Mac). It has no public repo yet, nothing is committed and nothing is published.
+Status as of 2026-12-12: v0.4.0 is pushed to the public repo `Saif1803/wirepane-plugin`, and v0.4.1 points every link at it (`claude plugin validate --strict` passes for the plugin and the marketplace, and the directory checks find nothing). The plugin targets Windows, macOS and Linux. The Wirepane app is out for Windows only so far; the macOS and Linux apps are coming, and the plugin's POSIX sh launcher and setup check will work with them unchanged (not yet run on a real Mac). Not yet submitted to Anthropic's plugin directory.
 
 ## What's here
 
@@ -47,8 +47,8 @@ Install id: `wirepane@wirepane`.
 
 ### 1. Publish (the plugin's own repo)
 
-- [ ] Create the public repo (proposed: `Saif1803/wirepane-plugin`) and push this folder. Keep `wirepane-releases` for installers only.
-- [ ] Update `homepage`, `repository` and the README's install commands to the new repo.
+- [x] Create the public repo `Saif1803/wirepane-plugin` and push this folder. Keep `wirepane-releases` for installers only.
+- [x] Update `homepage`, `repository` and the README's install commands to the new repo (0.4.1). Added `documentationUrl`, `supportUrl` (GitHub issues) and a root README.
 - [x] License: Apache-2.0 (chosen 2026-12-10), in `LICENSE` and plugin.json.
 - [ ] Before each release, run `claude plugin validate --strict` (a GitHub Action can do this). Bump `version` on every release, or users see "already at the latest version".
 
@@ -79,5 +79,5 @@ claude plugin install wirepane@wirepane
 ### 4. Distribution
 
 - [ ] **Install from the app.** Change the app's "Add to Claude Code" button to install the plugin (`claude plugin marketplace add …` + `claude plugin install wirepane@wirepane`). This is a change in the main wirepane repo.
-- [ ] **Anthropic's plugin directory.** Needs a paid claude.ai plan (submit at claude.ai/directory/manage), a license, and ideally a privacy policy and docs URL in `plugin.json` (`privacyPolicyUrl`, `documentationUrl`, `supportUrl`). Best done once the Wirepane website exists.
+- [ ] **Anthropic's plugin directory.** Needs a paid claude.ai plan (submit at claude.ai/directory/manage) and a license (done). `documentationUrl` and `supportUrl` are set; `privacyPolicyUrl` is still missing, best added once the Wirepane website exists.
 - [x] **Mac support (plugin side).** Done in 0.4.0: one launcher per platform inside the plugin. What's left is on the app side: a macOS build or CLI that writes `~/.wirepane/bin/wirepane`.

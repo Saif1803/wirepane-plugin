@@ -2,13 +2,15 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "wirepane",
   "displayName": "Wirepane",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Design UI on the Wirepane canvas from Claude Code, then build it in your codebase. Adds the Wirepane MCP server, skills for designing, redesigning, recreating, prototyping, diagramming, reviewing, theming and implementing, a designer subagent for parallel canvas work, and a setup check.",
   "author": {
     "name": "Wirepane"
   },
-  "homepage": "https://github.com/Saif1803/wirepane-releases",
-  "repository": "https://github.com/Saif1803/wirepane-releases",
+  "homepage": "https://github.com/Saif1803/wirepane-plugin",
+  "repository": "https://github.com/Saif1803/wirepane-plugin",
+  "documentationUrl": "https://github.com/Saif1803/wirepane-plugin/tree/main/wirepane#readme",
+  "supportUrl": "https://github.com/Saif1803/wirepane-plugin/issues",
   "license": "Apache-2.0",
   "keywords": [
     "design",

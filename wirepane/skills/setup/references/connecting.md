@@ -24,7 +24,7 @@ Claude ──stdio MCP──▶ wirepane mcp ──▶ bridge in the Wirepane ap
 ### 1. This plugin (recommended for Claude Code)
 
 ```
-claude plugin marketplace add Saif1803/wirepane-releases
+claude plugin marketplace add Saif1803/wirepane-plugin
 claude plugin install wirepane@wirepane
 ```
 
@@ -90,6 +90,4 @@ From the wirepane repository: `node packages/wirepane/bin/wirepane.mjs mcp` (or 
 
 ## Platform
 
-The plugin runs on Windows, macOS and Linux. Claude Code starts `scripts/wirepane-mcp`: a `.cmd` file on Windows, a POSIX shell script elsewhere. Both start the agent command Wirepane wrote on that computer and fail with a clear message when it's missing. The setup check runs `hooks/check-setup.sh` under sh or Git Bash, and `hooks/check-setup.ps1` under PowerShell.
-
-The Wirepane installer is Windows-only for now, so on macOS and Linux the command exists only where Wirepane has already run.
+The plugin runs on Windows, macOS and Linux. Claude Code starts `scripts/wirepane-mcp`: a `.cmd` file on Windows, a POSIX shell script elsewhere. The Wirepane app is out for Windows now; the macOS and Linux apps are coming and need no plugin change. Both launchers start the agent command Wirepane wrote on that computer and fail with a clear message when it's missing. The setup check runs `hooks/check-setup.sh` under sh or Git Bash, and `hooks/check-setup.ps1` under PowerShell.
