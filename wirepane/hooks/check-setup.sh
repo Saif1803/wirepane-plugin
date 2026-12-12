@@ -1,6 +1,6 @@
 #!/bin/sh
 # SessionStart check for the Wirepane plugin, run by sh on macOS and Linux and by
-# Git Bash on Windows (PowerShell runs check-setup.ps1 instead). Prints nothing
+# Git Bash on Windows (Claude Code runs one-line hook commands there). Prints nothing
 # when the Wirepane app has written its agent command, so a normal session pays
 # no context for it. When the command is missing, the plugin's MCP server can't
 # start, and this tells Claude why and what the user should do.

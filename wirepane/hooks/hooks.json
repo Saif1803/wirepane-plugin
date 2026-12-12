@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/check-setup.sh\"; powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/hooks/check-setup.ps1\"; exit 0",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/check-setup.sh\"",
             "timeout": 10
           }
         ]

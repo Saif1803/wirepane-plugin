@@ -90,4 +90,4 @@ From the wirepane repository: `node packages/wirepane/bin/wirepane.mjs mcp` (or 
 
 ## Platform
 
-The plugin runs on Windows, macOS and Linux. Claude Code starts `scripts/wirepane-mcp`: a `.cmd` file on Windows, a POSIX shell script elsewhere. The Wirepane app is out for Windows now; the macOS and Linux apps are coming and need no plugin change. Both launchers start the agent command Wirepane wrote on that computer and fail with a clear message when it's missing. The setup check runs `hooks/check-setup.sh` under sh or Git Bash, and `hooks/check-setup.ps1` under PowerShell.
+The plugin runs on Windows, macOS and Linux. Claude Code starts `scripts/wirepane-mcp`: a `.cmd` file on Windows, a POSIX shell script elsewhere. The Wirepane app is out for Windows now; the macOS and Linux apps are coming and need no plugin change. Both launchers start the agent command Wirepane wrote on that computer and fail with a clear message when it's missing. The setup check runs `hooks/check-setup.sh` under sh, or Git Bash on Windows.
