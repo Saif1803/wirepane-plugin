@@ -1,0 +1,66 @@
+# Wirepane for Claude Code
+
+Wirepane is an AI design canvas. This plugin connects Claude Code to the Wirepane desktop app, so Claude can design high-fidelity screens, landing pages, dashboards, click-through prototypes and diagrams on your canvas while you watch, then build them in your codebase.
+
+## What you get
+
+**The Wirepane MCP server.** Claude can read your canvas, create artboards, set themes and fonts, write and edit UI with real components, take screenshots and link screens into prototypes.
+
+**Skills.** Run them as slash commands, or just ask: Claude picks the right one from what you say.
+
+| Skill | Use it to |
+|---|---|
+| `/wirepane:design [brief]` | Design a new screen or set of screens. Inside a project it pulls your brand colors, fonts and real product data from the code first |
+| `/wirepane:redesign [screen] [direction]` | Rebuild a screen that already exists in your code, then put redesign options next to it |
+| `/wirepane:recreate [URL or image]` | Rebuild a website, screenshot or mockup closely, by measuring it instead of eyeballing it |
+| `/wirepane:flow [flow]` | Build several screens and link them into a prototype you can click through in Play mode |
+| `/wirepane:diagram [topic]` | Draw an architecture, data-flow or schema diagram of your codebase |
+| `/wirepane:review [artboard] [fix]` | Get a design critique: hierarchy, spacing, contrast, copy, missing states. Add `fix` to apply it |
+| `/wirepane:theme [target]` | Bring your codebase's design tokens onto the canvas, or a canvas theme into your code |
+| `/wirepane:team [what]` | Split a big design across several agents that build in parallel on the same canvas |
+| `/wirepane:implement [artboard]` | Build the selected design in your codebase with your own components and tokens |
+| `/wirepane:setup` | Diagnose the connection to Wirepane and fix it |
+
+Claude also loads `wirepane:best-practices` on its own whenever it works on the canvas: which component to use instead of a look-alike, how to keep sessions fast, how to check its work, and the canvas's known gaps.
+
+**A designer subagent** (`wirepane:designer`). Canvas work in its own context, so screenshots and markup don't fill your coding conversation. `/wirepane:team` uses it to run several designers at once.
+
+**A setup check.** When a session starts, the plugin checks that the Wirepane app is set up and tells Claude where to send you if it isn't. It adds nothing to the session when everything is fine.
+
+## Requirements
+
+- The Wirepane desktop app, from the [latest release](https://github.com/Saif1803/wirepane-releases/releases/latest). Open it once so it can set up its agent command (`~/.wirepane/bin/wirepane`, or `wirepane.cmd` on Windows). The installer is for Windows for now.
+- Claude Code 2.1.328 or later. The plugin runs on Windows, macOS and Linux: it starts whichever agent command Wirepane wrote on that computer.
+
+## Install
+
+```
+claude plugin marketplace add Saif1803/wirepane-releases
+claude plugin install wirepane@wirepane
+```
+
+Restart Claude Code afterwards.
+
+## Connecting
+
+The first time Claude calls a Wirepane tool, Wirepane shows a request card. Click **Connect** and the call goes through. Wirepane remembers that for this app and project folder. You can disconnect any time from the agent menu in Wirepane.
+
+If Wirepane is closed, the first tool call opens it.
+
+If you added Wirepane earlier with the app's **Add to Claude Code** button, remove that entry once the plugin is installed: click **Remove** next to Claude Code in Wirepane's agent setup, or run `claude mcp remove wirepane -s user`. Otherwise every Wirepane tool loads twice. Wirepane's agent setup shows "Added by the Wirepane plugin" when only the plugin is left.
+
+Other ways to connect (a project `.mcp.json` for a team, direct HTTP, Claude Desktop's Chat tab, a development checkout) are in [skills/setup/references/connecting.md](skills/setup/references/connecting.md).
+
+## Tips
+
+- Select layers on the canvas and say "make this denser": Claude reads your selection. Or press **Send to agent** (Ctrl+Enter) and say "work on what I sent".
+- For several agents on one design, turn on **multi-agent mode** in Wirepane's agent menu. Each agent then names itself and stays in its own area.
+- Press **Shift+P** on a linked screen to click through a prototype.
+
+## Troubleshooting
+
+Run `/wirepane:setup`. It checks the app, the bridge and Claude's MCP servers, and explains each error. In short:
+
+- **No Wirepane tools.** Run `/mcp` in Claude Code. If `wirepane` failed, make sure the Wirepane app is installed and has been opened at least once, then reconnect it.
+- **"The Wirepane app isn't open."** Open Wirepane, or let the call open it for you, and try again.
+- **"hasn't connected you to the Wirepane canvas."** Click **Connect** on the request card in Wirepane.

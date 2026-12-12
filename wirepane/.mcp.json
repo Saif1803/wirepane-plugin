@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "wirepane": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/wirepane-mcp",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "wirepane",
+  "description": "Plugins for Wirepane, the AI design canvas.",
+  "owner": {
+    "name": "Wirepane"
+  },
+  "plugins": [
+    {
+      "name": "wirepane",
+      "source": "./wirepane",
+      "description": "Design UI on the Wirepane canvas from Claude Code: screens, prototypes, recreations and diagrams, then build them in your codebase.",
+      "category": "design",
+      "tags": [
+        "design",
+        "ui",
+        "canvas",
+        "mcp"
+      ]
+    }
+  ]
+}
